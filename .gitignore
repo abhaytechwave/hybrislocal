@@ -1,0 +1,74 @@
+# ==============================================================================
+# 1. Core Platform & Binaries (Ignore everything in bin/ except custom/)
+# ==============================================================================
+    
+
+
+# ==============================================================================
+# 2. Runtime & Environment Directories
+# ==============================================================================
+**/hybris/data/
+**/hybris/log/
+**/hybris/temp/
+**/hybris/roles/
+
+# ==============================================================================
+# 3. Config Folder (Track localextensions.xml & shared properties, ignore local overrides)
+# ==============================================================================
+**/hybris/config/security/
+**/hybris/config/tomcat/
+**/hybris/config/solr/
+**/hybris/config/licence/
+**/hybris/config/orbeon/
+**/hybris/config/local.properties
+**/hybris/config/local-dev.properties
+
+# ==============================================================================
+# 4. Ant Build Artifacts & Generated Code inside Custom Extensions
+# ==============================================================================
+/**/classes/
+**/gensrc/
+**/testclasses/
+**/eclipsebin/
+**/node_modules/
+**/bower_components/
+
+# Auto-generated XML/XSD files created during 'ant all'
+**/build.xml
+**/items.xsd
+**/beans.xsd
+**/extensioninfo.xsd
+**/hmc.xsd
+**/cockpitng.xsd
+**/smartedit.xsd
+
+# Compiled Archives & Bytecode (Keep third-party libs in lib/ if needed)
+*.class
+*.war
+*.ear
+*.jar
+!**/lib/*.jar
+
+# ==============================================================================
+# 5. AddOn Copied Files (Regenerated automatically during build)
+# ==============================================================================
+**/web/webroot/_ui/addons/
+**/web/webroot/WEB-INF/views/addons/
+**/web/webroot/WEB-INF/tags/addons/
+**/web/webroot/WEB-INF/messages/*addon*
+**/web/addonsrc/
+**/web/testaddonsrc/
+
+# ==============================================================================
+# 6. IDEs & Operating System Files
+# ==============================================================================
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.metadata/
+.DS_Store
+Thumbs.db

@@ -9,32 +9,45 @@
 <items 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
 			xsi:noNamespaceSchemaLocation="items.xsd">
 
+	<relations>
+		<relation code="Product2BrandSaleBrandRelation" localized="false" autocreate="true">
+			<sourceElement type="BrandSaleBrand" qualifier="brandSaleBrand" cardinality="one">
+				<modifiers read="true" write="true" optional="true"/>
+			</sourceElement>
+			<targetElement type="Product" qualifier="products" cardinality="many" collectiontype="set" ordered="false">
+				<modifiers read="true" write="true" optional="true"/>
+			</targetElement>
+		</relation>
+	</relations>
+
 	<itemtypes>
-<!--
-		<itemtype generate="true"
-		   code="MyProduct"
-		   jaloclass="com.tw.jalo.MyProduct"
-		   extends="Product"
-		   autocreate="true"
-	   >
+		<itemtype code="Product" autocreate="false" generate="false">
 			<attributes>
-				<attribute qualifier="myExampleInitialStringField" type="java.lang.String">
-					<description>My Example Initial String Value</description>
-					<modifiers initial="true"/>
+				<attribute qualifier="featuredFlag" type="java.lang.Boolean">
+					<defaultvalue>java.lang.Boolean.FALSE</defaultvalue>
 					<persistence type="property"/>
+					<modifiers read="true" write="true" optional="true"/>
 				</attribute>
-
-				<attribute qualifier="myExampleBooleanField" type="java.lang.Boolean">
-					<description>Example Initial Boolean Field</description>
-               <persistence type="property"/>
-				</attribute>
-
-				<attribute qualifier="media" type="Media">
-					<persistence type="property"/>
-				</attribute>
-
 			</attributes>
 		</itemtype>
--->
+
+		<itemtype code="BrandSaleBrand" autocreate="true" generate="true">
+			<deployment table="brandsalebrands" typecode="13003"/>
+			<attributes>
+				<attribute qualifier="code" type="java.lang.String">
+					<persistence type="property"/>
+					<modifiers read="true" write="true" optional="false" unique="true" initial="true"/>
+				</attribute>
+			</attributes>
+		</itemtype>
+		<itemtype code="CustomProduct" extends="Product" autocreate="true" generate="true">
+			<attributes>
+				<attribute qualifier="isRelated" type="java.lang.Boolean">
+					<defaultvalue>java.lang.Boolean.FALSE</defaultvalue>
+					<persistence type="property"/>
+					<modifiers read="true" write="true" optional="true"/>
+				</attribute>
+			</attributes>
+		</itemtype>
 	</itemtypes>
 </items>
